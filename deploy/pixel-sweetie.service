@@ -1,0 +1,19 @@
+[Unit]
+Description=Pixel Sweetie Status (像素甜心状态屋)
+After=network.target
+
+[Service]
+Type=simple
+# 按实际部署用户与目录调整
+User=www-data
+WorkingDirectory=/opt/pixel-sweetie
+Environment=PORT=3000
+Environment=DATA_DIR=/opt/pixel-sweetie/data
+# 取消下一行注释并改成你的固定主人令牌
+# Environment=OWNER_TOKEN=your-secret-token-here
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

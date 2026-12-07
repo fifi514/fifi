@@ -1,0 +1,9 @@
+data/
+node_modules/
+tunnel/
+.git/
+*.log
+*.zip
+.DS_Store
+**/.DS_Store
+.trae-html-share-packages/

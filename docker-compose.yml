@@ -1,0 +1,19 @@
+services:
+  pixel-sweetie:
+    build: .
+    image: pixel-sweetie:latest
+    container_name: pixel-sweetie
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # 建议设置固定主人令牌（不设置则首次启动随机生成，可用
+      # `docker logs pixel-sweetie` 查看）
+      OWNER_TOKEN: "change-me-to-a-secret-token"
+    volumes:
+      # 命名卷持久化 /data，容器重建后状态与留言仍在
+      - pixel-data:/data
+
+volumes:
+  pixel-data:
