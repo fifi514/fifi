@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>像素甜心状态屋 · PIXEL SWEETIE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <!-- 标题名称已按要求移除，保留空容器维持顶部弹性布局 -->
+    <div class="brand" aria-hidden="true"></div>
+    <div class="clock-card">
+      <div id="clock-date" class="clock-date">----年--月--日</div>
+      <div id="clock-time" class="clock-time">00:00:00</div>
+      <div id="clock-period" class="clock-period">深夜时段</div>
+    </div>
+    <div class="mode-box">
+      <span id="mode-badge" class="mode-badge visitor">访客只读</span>
+      <button id="unlock-btn" class="btn btn-neon" type="button">主人解锁</button>
+      <button id="lock-btn" class="btn btn-ghost hidden" type="button">锁定</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：舞台 -->
+    <section class="card stage-card">
+      <div class="card-head">
+        <h2>状态舞台</h2>
+        <span id="scene-label" class="scene-label">家 HOME</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="stage" width="320" height="240" aria-label="像素人物状态舞台"></canvas>
+        <div class="crt-glow" aria-hidden="true"></div>
+      </div>
+      <div id="status-bubble" class="status-bubble">加载中…</div>
+
+      <div class="scene-select" role="group" aria-label="场景选择">
+        <button class="scene-btn" data-scene="home" type="button">
+          <span class="scene-icon" aria-hidden="true">⌂</span>家
+        </button>
+        <button class="scene-btn" data-scene="gym" type="button">
+          <span class="scene-icon" aria-hidden="true">♥</span>健身房
+        </button>
+        <button class="scene-btn" data-scene="dance" type="button">
+          <span class="scene-icon" aria-hidden="true">♪</span>舞蹈教室
+        </button>
+        <button class="scene-btn" data-scene="restaurant" type="button">
+          <span class="scene-icon" aria-hidden="true">◔</span>餐厅
+        </button>
+        <button class="scene-btn" data-scene="office" type="button">
+          <span class="scene-icon" aria-hidden="true">▣</span>办公室
+        </button>
+      </div>
+      <p id="scene-hint" class="scene-hint">访客模式下场景为只读，主人解锁后可切换</p>
+    </section>
+
+    <!-- 右：控制台 -->
+    <section class="card control-card">
+      <div class="card-head">
+        <h2>状态控制台</h2>
+        <span id="save-state" class="save-state"></span>
+      </div>
+
+      <div class="slider-group" data-key="mood">
+        <div class="slider-label">
+          <span class="slider-name">心情 MOOD</span>
+          <span id="mood-val" class="slider-val">75</span>
+        </div>
+        <input id="mood" type="range" min="0" max="100" value="75" aria-label="心情" />
+      </div>
+
+      <div class="slider-group" data-key="energy">
+        <div class="slider-label">
+          <span class="slider-name">体力 ENERGY</span>
+          <span id="energy-val" class="slider-val">60</span>
+        </div>
+        <input id="energy" type="range" min="0" max="100" value="60" aria-label="体力" />
+      </div>
+
+      <div class="slider-group" data-key="work">
+        <div class="slider-label">
+          <span class="slider-name">工作 WORK</span>
+          <span id="work-val" class="slider-val">40</span>
+        </div>
+        <input id="work" type="range" min="0" max="100" value="40" aria-label="工作" />
+      </div>
+
+      <div class="readonly-mask hidden" id="readonly-mask">
+        <div class="lock-pixel" aria-hidden="true"></div>
+        <p>访客只读模式</p>
+        <span>三条状态只有主人可以拖动调整</span>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-row"><span>当前场景</span><b id="meta-scene">家</b></div>
+        <div class="meta-row"><span>最后更新</span><b id="meta-updated">--</b></div>
+        <div class="meta-row"><span>状态综合</span><b id="meta-level">--</b></div>
+      </div>
+    </section>
+
+    <!-- 便条留言墙 -->
+    <section class="card notes-card">
+      <div class="card-head">
+        <h2>便条留言墙</h2>
+        <span class="notes-tip">写下便条贴上来，主人会回复哦</span>
+      </div>
+
+      <form id="note-form" class="note-form">
+        <input id="note-name" class="note-name" type="text" maxlength="20" placeholder="你的昵称" aria-label="昵称" />
+        <textarea id="note-text" class="note-text" maxlength="300" rows="3" placeholder="写点什么贴在墙上吧…（最多300字）" aria-label="留言内容"></textarea>
+        <button class="btn btn-pink" type="submit">贴上便条</button>
+      </form>
+
+      <div id="notes-grid" class="notes-grid"></div>
+      <p id="notes-empty" class="notes-empty">还没有便条，来抢沙发吧～</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PIXEL SWEETIE · 电子像素养成状态屋 · 数据保存在本机服务</span>
+  </footer>
+
+  <!-- 主人解锁弹窗 -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="主人解锁">
+    <div class="modal-box">
+      <h3>主人解锁</h3>
+      <p>输入主人令牌（启动服务时显示在终端里）</p>
+      <input id="token-input" type="password" placeholder="OWNER TOKEN" autocomplete="off" />
+      <p id="modal-error" class="modal-error hidden">令牌不正确，再试一次</p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost" type="button">取消</button>
+        <button id="modal-ok" class="btn btn-neon" type="button">解锁</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
