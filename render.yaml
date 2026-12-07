@@ -1,0 +1,20 @@
+# Render 蓝图配置：在 Render 控制台选 "Blueprint" 连接仓库后自动识别
+# 文档：https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: pixel-sweetie
+    runtime: node
+    plan: free
+    # 零依赖项目，无需构建
+    buildCommand: echo "no build step required"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # sync:false 表示在 Render 控制台手动填写，不写进代码仓库
+      - key: OWNER_TOKEN
+        sync: false
+      # 免费实例文件系统为临时存储；需要持久化请在控制台挂载 Disk 后，
+      # 将 DATA_DIR 指向磁盘挂载路径（如 /var/data），详见 DEPLOY.md
+      - key: DATA_DIR
+        sync: false
