@@ -533,7 +533,6 @@ function applyMode() {
   $('mode-badge').className = 'mode-badge ' + (isOwner ? 'owner' : 'visitor');
   $('unlock-btn').classList.toggle('hidden', isOwner);
   $('lock-btn').classList.toggle('hidden', !isOwner);
-  $('readonly-mask').classList.toggle('hidden', isOwner);
   $('scene-hint').textContent = isOwner ? '点击切换甜心所处的环境' : '访客模式下场景为只读，主人解锁后可切换';
   for (const key of ['mood', 'energy', 'work']) $(key).disabled = !isOwner;
   document.querySelectorAll('.scene-btn').forEach((b) => { b.disabled = !isOwner; });

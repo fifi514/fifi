@@ -198,23 +198,6 @@ input[type='range']:focus-visible { outline: 2px solid var(--cyan); outline-offs
 .slider-group[data-key='energy'] input::-webkit-slider-thumb { background: var(--green); }
 .slider-group[data-key='work'] input::-webkit-slider-thumb { background: var(--cyan); }
 
-.readonly-mask {
-  text-align: center; padding: 18px; margin: 6px 0 16px;
-  border: 2px dashed rgba(37, 244, 238, 0.5);
-  background: rgba(37, 244, 238, 0.05);
-}
-.readonly-mask p { font-family: var(--font-pixel); font-size: 11px; color: var(--cyan); margin: 8px 0 4px; }
-.readonly-mask span { font-size: 17px; color: var(--muted); }
-.lock-pixel {
-  width: 18px; height: 16px; margin: 0 auto; background: var(--cyan);
-  box-shadow: 0 -8px 0 -2px transparent, 0 0 10px rgba(37,244,238,0.7);
-  position: relative;
-}
-.lock-pixel::before {
-  content: ''; position: absolute; left: 3px; top: -10px; width: 10px; height: 10px;
-  border: 2px solid var(--cyan); border-bottom: none; border-radius: 8px 8px 0 0;
-}
-
 .meta-list { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
 .meta-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 19px; }
 .meta-row span { color: var(--muted); }
