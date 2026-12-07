@@ -1,0 +1,13 @@
+{
+  "name": "pixel-sweetie-status",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "像素甜心状态屋 - 电子风像素艺术养成状态可视化",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
