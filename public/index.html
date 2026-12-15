@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="ki冷饭库 · 动漫舞蹈直拍循环放映" />
+  <meta name="description" content="ki冷饭库 · 动漫视频书架，循环放映" />
   <title>ki冷饭库</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,58 +16,60 @@
     <span class="blob blob-b"></span>
     <span class="blob blob-c"></span>
   </div>
+  <div class="grid-bg" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="ki冷饭库">
       <span class="brand-ki">ki</span><span class="brand-cn">冷饭库</span>
     </a>
-    <span class="top-tag">ANIME DANCE LOOP</span>
+    <span class="top-tag">COLD RICE ARCHIVE</span>
   </header>
 
-  <main class="stage">
-    <div class="video-frame">
-      <span class="corner tl" aria-hidden="true"></span>
-      <span class="corner tr" aria-hidden="true"></span>
-      <span class="corner bl" aria-hidden="true"></span>
-      <span class="corner br" aria-hidden="true"></span>
-
-      <video
-        id="dance"
-        class="dance-video"
-        src="./anime_dance.mp4"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="auto"
-        aria-label="动漫风格舞蹈视频"></video>
-
-      <div class="video-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span class="meta-text">循环放映中 · 点画面开声音</span>
-      </div>
-
-      <button id="sound-btn" class="sound-btn" type="button" aria-label="开启声音">
-        <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3l2.5-2.5-1-1L15.5 11 13 8.5l-1 1L14.5 12 12 14.5l1 1L15.5 13l2.5 2.5 1-1L16.5 12z"/>
-        </svg>
-        <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm13 3a4 4 0 00-2-3.46v6.92A4 4 0 0017 12z"/>
-          <path fill="currentColor" d="M14 3.23v2.06A7 7 0 0119 12a7 7 0 01-5 6.7v2.06A9 9 0 0021 12 9 9 0 0014 3.23z" opacity=".6"/>
-        </svg>
-      </button>
+  <section class="hero">
+    <p class="hero-eyebrow"><span class="live-dot" aria-hidden="true"></span> 持续更新中 · 点击碟片播放</p>
+    <h1 class="hero-title">ki<span class="hero-title-dim">冷饭库</span></h1>
+    <p class="hero-sub">把每一段舞蹈重绘成二次元，整齐地码在架上，循环放映。</p>
+    <div class="hero-meta">
+      <span class="chip" id="chip-count">共 0 卷</span>
+      <span class="chip">ANIME · LOOP</span>
     </div>
+  </section>
 
-    <div class="info">
-      <h1 class="title">ki<span class="title-dim">冷饭库</span></h1>
-      <p class="subtitle">把一段舞蹈重绘成二次元，在这里无限循环。</p>
-    </div>
-  </main>
+  <!-- 书架：卡片由 app.js 根据 VIDEOS 数组动态渲染 -->
+  <main id="shelves" class="shelves" aria-label="视频书架"></main>
 
   <footer class="footer">
     <span>ki冷饭库</span>
   </footer>
+
+  <!-- 放大播放器（点击卡片后打开） -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="视频播放器">
+    <button id="lb-close" class="lb-close" type="button" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg>
+    </button>
+    <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="上一个">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+    </button>
+    <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="下一个">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M8.6 7.4L10 6l6 6-6 6-1.4-1.4L13.2 12z"/></svg>
+    </button>
+    <div class="lb-frame">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+      <video id="lb-video" class="lb-video" loop muted playsinline preload="auto" aria-label="放大播放"></video>
+      <div class="lb-caption">
+        <span id="lb-index" class="lb-index">01 / 01</span>
+        <h3 id="lb-title" class="lb-title"></h3>
+      </div>
+      <button id="lb-sound" class="lb-sound" type="button" aria-label="开启声音">
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm12.5 3l2.5-2.5-1-1L15.5 11 13 8.5l-1 1L14.5 12 12 14.5l1 1L15.5 13l2.5 2.5 1-1L16.5 12z"/></svg>
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 5V4L8 9H4zm13 3a4 4 0 00-2-3.46v6.92A4 4 0 0017 12z"/><path fill="currentColor" d="M14 3.23v2.06A7 7 0 0119 12a7 7 0 01-5 6.7v2.06A9 9 0 0021 12 9 9 0 0014 3.23z" opacity=".6"/></svg>
+      </button>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>
