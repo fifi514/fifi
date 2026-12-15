@@ -20,7 +20,6 @@
   var PALETTE = ['#ff4fd8', '#8b5cf6', '#38e1ff', '#34f5c5', '#ffc857', '#ff6b6b'];
 
   var shelvesEl = document.getElementById('shelves');
-  var chipCount = document.getElementById('chip-count');
   var lightbox = document.getElementById('lightbox');
   var lbVideo = document.getElementById('lb-video');
   var lbTitle = document.getElementById('lb-title');
@@ -52,7 +51,6 @@
   function renderShelves() {
     if (!shelvesEl) return;
     shelvesEl.innerHTML = '';
-    chipCount.textContent = '共 ' + VIDEOS.length + ' 卷';
 
     var rows = chunk(VIDEOS, shelfSize);
     var globalIndex = 0;

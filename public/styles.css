@@ -101,12 +101,6 @@ body {
   margin: 16px auto 0; max-width: 520px;
   font-size: clamp(14px, 2.3vw, 17px); color: var(--muted); letter-spacing: 1px;
 }
-.hero-meta { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.chip {
-  font-size: 12px; letter-spacing: 2px; padding: 6px 14px; border-radius: 999px;
-  background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.4);
-  color: #c9b8ff;
-}
 
 /* ===== 书架 ===== */
 .shelves {
